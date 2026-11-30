@@ -6,7 +6,7 @@
 
 One web stack, used everywhere it fits. Go, Python and Swift where a project genuinely needs them.
 
-<sub>Reviewed against project source, the production server and public HTTPS responses on <b>November 21, 2026</b>.</sub>
+<sub>Reviewed against project source, the production server and public HTTPS responses on <b>November 21, 2026</b>; HollerKey, go-web-server and the Redemption Paid in Full site added on <b>November 30, 2026</b>.</sub>
 
 </div>
 
@@ -44,6 +44,10 @@ One web stack, used everywhere it fits. Go, Python and Swift where a project gen
 | Field Cadence | SvelteKit, TypeScript, Tailwind CSS 4, PostgreSQL 18, Drizzle, Better Auth; a SwiftUI iPhone app on the same API | Development preview at fieldcadence.app on Node behind Caddy, kept out of search engines; not open to customers |
 | [Day by Word](https://github.com/dunamismax/daybyword) | Swift and SwiftUI app for iPhone and iPad; SvelteKit, PostgreSQL 18 and Drizzle for the web version | Development preview at daybyword.com on Node behind Caddy, kept out of search engines; the app is not yet released |
 | [MTG Card Bot](https://github.com/dunamismax/mtg-card-bot) | Python 3.13, discord.py, httpx, Pillow, Scryfall API | `uv` with a lockfile, immutable releases, a sandboxed systemd service under its own account |
+| [HollerKey](https://github.com/dunamismax/hollerkey) | SvelteKit, TypeScript, PostgreSQL 18; SFrame (RFC 9605) media encryption under MLS (RFC 9420) group keys over a mediasoup relay, ported from RiverMind Poker | Pre-1.0: hollerkey.com serves a placeholder page from Node behind Caddy while the voice stack is ported |
+| [Redemption Paid in Full](https://redemptionpaidinfull.org) | Plain HTML, one stylesheet and one small script; Python and shell checks for links, photos and Scripture quotations | The group's own shared hosting (Apache), edited by its leader in the host's file manager; not on my server |
+| [go-web-server](https://github.com/dunamismax/go-web-server) | Go, `net/http`, templ, htmx, Tailwind CSS 4, PostgreSQL through pgx and sqlc, goose migrations | A template repository: one static binary, with a Dockerfile and Compose file for those who want them |
+| Office automation | Python with uv, Ruff, Pyright and pytest; QuickBooks Online and Microsoft 365 through MCP connectors | Runs on my Mac, not the server; agents act on runbooks and wait for approval on anything that changes what a customer pays |
 | Backup & recovery | Bash and Python tooling, `age`, restic, PostgreSQL | systemd timers; every daily run ends with a restore drill before it publishes the snapshot |
 
 ## How it fits together
@@ -54,6 +58,7 @@ Cloudflare DNS ── DNS-only records, edited by hand, pointing at the server's
 Caddy ── its own Let's Encrypt certificates, security headers, rate limits, static files, reverse proxy
       │
       ├── Node 26 ── SvelteKit apps, each its own systemd unit and service account, loopback only
+      ├── Node 26 ── mediasoup voice relays for RiverMind Poker and HollerKey, forwarding encrypted audio
       ├── Python ── Discord bot under systemd
       ├── Docker ── RustDesk server and relay
       └── PostgreSQL 18 ── loopback only; separate roles for web, publishing, collectors, migrations

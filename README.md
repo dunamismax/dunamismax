@@ -4,13 +4,16 @@
 
 ### I build the software. I run the servers.
 
-Full-stack developer and hands-on sysadmin. Web apps in **SvelteKit**, poker AI in **Python**,
-iPhone apps in **Swift**, all running on Ubuntu infrastructure I operate myself.
+IT director, full-stack developer and web designer in Port Charlotte, Florida. Websites built by
+hand and hosted on my own server, web apps in **SvelteKit**, poker AI in **Python**, iPhone apps in
+**Swift**, all on Ubuntu infrastructure I operate myself.
 
-[![Website](https://img.shields.io/badge/dunamismax.com-0d1117?style=for-the-badge&logo=svelte&logoColor=58a6ff)](https://dunamismax.com)
-[![Portfolio](https://img.shields.io/badge/Portfolio-0d1117?style=for-the-badge&logo=bookstack&logoColor=58a6ff)](https://dunamismax.com/projects)
-[![Contact](https://img.shields.io/badge/Contact-0d1117?style=for-the-badge&logo=tuta&logoColor=58a6ff)](https://dunamismax.com/contact)
-[![Codeberg](https://img.shields.io/badge/Codeberg-0d1117?style=for-the-badge&logo=codeberg&logoColor=58a6ff)](https://codeberg.org/dunamismax)
+[![Website](https://img.shields.io/badge/dunamismax.com-0d0f13?style=for-the-badge&logo=svelte&logoColor=f0b254)](https://dunamismax.com)
+[![Services](https://img.shields.io/badge/Services_%26_pricing-f0b254?style=for-the-badge&logoColor=1a1205)](https://dunamismax.com/services)
+[![Résumé](https://img.shields.io/badge/R%C3%A9sum%C3%A9_(PDF)-0d0f13?style=for-the-badge&logo=readdotcv&logoColor=f0b254)](https://dunamismax.com/resume.pdf)
+[![Portfolio](https://img.shields.io/badge/Portfolio-0d0f13?style=for-the-badge&logo=bookstack&logoColor=f0b254)](https://dunamismax.com/projects)
+[![Contact](https://img.shields.io/badge/Contact-0d0f13?style=for-the-badge&logo=tuta&logoColor=f0b254)](https://dunamismax.com/contact)
+[![Codeberg](https://img.shields.io/badge/Codeberg-0d0f13?style=for-the-badge&logo=codeberg&logoColor=f0b254)](https://codeberg.org/dunamismax)
 
 ![SvelteKit](https://img.shields.io/badge/SvelteKit-FF3E00?style=flat-square&logo=svelte&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
@@ -29,21 +32,37 @@ iPhone apps in **Swift**, all running on Ubuntu infrastructure I operate myself.
 
 ---
 
+## Work with me
+
+| | What | Price |
+| :-: | --- | --- |
+| 🌐 | **A website, designed and built for you.** Your feedback and tweaks until it is exactly how you want it, with a domain name included when it is available for $15 or less. | **$100**, one time |
+| 🏠 | **Hosting on my own server**, the same one that runs my own sites, with HTTPS on your domain. | **$10** a month |
+| 🧰 | **Anything else:** web applications, automation, bots, iPhone apps, servers and IT work. | By estimate |
+
+**[Services and pricing →](https://dunamismax.com/services)** · **[Résumé (PDF) →](https://dunamismax.com/resume.pdf)** · **[Email me →](https://dunamismax.com/contact)**
+
 ## Right now
 
 - **Running a poker site.** [RiverMind Poker](https://rivermindpoker.com) deals no-limit hold'em
-  against labelled bots, for play money, while a CFR training pipeline builds stronger ones.
+  against labelled bots, for play money, with end-to-end encrypted table voice, while a CFR training
+  pipeline builds stronger bots.
+- **Turning that voice stack into its own product.** [HollerKey](https://github.com/dunamismax/hollerkey)
+  is an anonymous, self-hosted, end-to-end encrypted walkie-talkie. It is pre-1.0: the site is a
+  placeholder while the voice stack is ported.
+- **Directing IT for a digital x-ray dealer,** where AI agents now run the back office under my
+  approval: customer email, quotes, renewal invoices and the contract tracker.
 - **Shipping on one stack.** Every deployed web app runs on SvelteKit 3, Svelte 5, TypeScript and
   Tailwind CSS 4 on Node 26, behind Caddy, with PostgreSQL 18 and Drizzle wherever there is data to
   keep. Every repository pins the same exact Node, pnpm and dependency versions.
-- **Keeping twelve sites up** on a single Ubuntu server, with monitoring, encrypted backups and
-  restore drills.
+- **Keeping eight public websites and three previews up** on a single Ubuntu server, with
+  monitoring, encrypted backups and restore drills.
 
 ## Games & play
 
 | | Project | Stack | |
 | :-: | --- | --- | :-: |
-| ♠️ | **[RiverMind Poker](https://github.com/dunamismax/rivermind-poker)**<br>No-limit Texas hold'em at 2 to 9 seats in the browser. A fuzz-tested engine, the bots and the table server are TypeScript inside one SvelteKit service, streaming hands over WebSockets; Monte Carlo CFR in Python trains the bots. [Play it](https://rivermindpoker.com) | SvelteKit · TypeScript · PostgreSQL · Python | `live` |
+| ♠️ | **[RiverMind Poker](https://github.com/dunamismax/rivermind-poker)**<br>No-limit Texas hold'em at 2 to 9 seats in the browser. A fuzz-tested engine, the bots and the table server are TypeScript inside one SvelteKit service, streaming hands over WebSockets; Monte Carlo CFR in Python trains the bots. People at a table can talk over voice that is end-to-end encrypted (SFrame under MLS keys), so the site relays sound it cannot hear. [Play it](https://rivermindpoker.com) | SvelteKit · TypeScript · PostgreSQL · Python | `live` |
 
 ## Websites & publishing
 
@@ -51,28 +70,37 @@ iPhone apps in **Swift**, all running on Ubuntu infrastructure I operate myself.
 | :-: | --- | --- | :-: |
 | 📜 | **[vincentsawyer.org](https://vincentsawyer.org)**<br>The website and permanent archive of my father's ministry: sermons, Bible studies, and pastoral training courses, with original files preserved byte-for-byte. | SvelteKit · PostgreSQL · Drizzle | `live` |
 | ✒️ | **[Grace & Footnotes](https://graceandfootnotes.com)**<br>My Christian writing site, with scheduled publishing, RSS, study dates and downloads. Every page reads fully without JavaScript. | SvelteKit · PostgreSQL · Drizzle | `live` |
-| 🧭 | **[dunamismax.com](https://github.com/dunamismax/dunamismax.com)**<br>Portfolio and blog. Prerendered pages, a read-only public database role, immutable releases, and no browser JavaScript. | SvelteKit · PostgreSQL · Tailwind CSS | `live` |
+| ✝️ | **[Redemption Paid in Full](https://redemptionpaidinfull.org)**<br>The outreach website for a Christian biker group in Southwest Florida. Deliberately plain HTML, one stylesheet and one small script, so the group's leader edits the wording and adds photos himself. Private source. | HTML · CSS · JavaScript | `live` |
+| 🧭 | **[dunamismax.com](https://github.com/dunamismax/dunamismax.com)**<br>My services and pricing, résumé, portfolio and blog. Prerendered pages, a read-only public database role, immutable releases, and no browser JavaScript. | SvelteKit · PostgreSQL · Tailwind CSS | `live` |
 | 🏥 | **[Imaging Services website](https://dunamismax.com/projects#imaging-services)**<br>A thirteen-page replacement for a company WordPress site, hosted as a review demo before launch. Private source. | SvelteKit · PostgreSQL · Drizzle | `demo` |
 
 ## Apps in development
 
-Both run on their own domains as development previews, kept out of search engines until they are ready.
+Field Cadence and Day by Word run on their own domains as development previews, kept out of search engines until they are ready. HollerKey's domain serves a placeholder page.
 
 | | Project | Stack | |
 | :-: | --- | --- | :-: |
 | 🛠️ | **[Field Cadence](https://dunamismax.com/projects#field-cadence)**<br>Field-service software for x-ray and imaging dealers: every machine by serial number, computed due dates, nightly proposed schedules, and an offline-capable technician app. Private source. | SvelteKit · Better Auth · PostgreSQL · SwiftUI | `preview` |
 | 📖 | **[Day by Word](https://github.com/dunamismax/daybyword)**<br>A Bible reading companion for iPhone, iPad and the web: pick a plan, see today's reading, keep an honest record, and get a welcoming way back after missed days. | Swift · SwiftUI · SvelteKit · PostgreSQL | `preview` |
+| 📻 | **[HollerKey](https://github.com/dunamismax/hollerkey)**<br>Anonymous, self-hosted, end-to-end encrypted walkie-talkie, voice calls and group audio meetings: no sign-up, no text chat, and no server that can hear what is said. It ports RiverMind's SFrame-under-MLS voice stack; nobody can talk on it yet. [hollerkey.com](https://hollerkey.com) | SvelteKit · TypeScript · PostgreSQL · WebRTC | `pre-1.0` |
 
-## Infrastructure & tools
+## Infrastructure & operations
 
 | | Project | Stack | |
 | :-: | --- | --- | :-: |
 | 🖥️ | **[Company remote support](https://xrayservice.net)**<br>Self-hosted RustDesk server and relay for my whole company, with a support site that hands customers a preconfigured Windows client, built weekly and verified against upstream digests and Authenticode signatures. | RustDesk · Docker · SvelteKit · Caddy | `in service` |
+| 🤖 | **[Office automation](https://dunamismax.com/projects#office-automation)**<br>The back office of the imaging company I work for, run by AI agents under my approval: customer email, quotes, renewal invoices, follow-ups on unpaid invoices and the support-contract tracker. A Python tool with 30 commands and 360 tests reconciles QuickBooks Online against the trackers. Private source. | Python · uv · QuickBooks Online · MCP | `in service` |
 | 📈 | **[Dunamis Status](https://status.dunamismax.com)**<br>Operations dashboard for site health, services, backups, incidents, deployments and repository status. A five-minute collector writes; the public app only reads. [Source](https://github.com/dunamismax/status.dunamismax) | SvelteKit · PostgreSQL · systemd | `live` |
 | 🔐 | **[Backup & recovery](https://dunamismax.com/projects#backups)**<br>Daily age-encrypted snapshots of every database, each site's exact release and the server's configuration, kept off the server, plus an encrypted off-site copy of the large media. Every run restores the databases into an isolated cluster and boots the recovered sites against them. | Bash · Python · PostgreSQL · age · restic | `scheduled` |
 | 🌐 | **[Dynamic DNS automation](https://dunamismax.com/projects#dns-automation)**<br>A TypeScript updater on a five-minute timer keeps selected Cloudflare DNS records pointed at the server's public address, with drift checks and a dry-run mode. | TypeScript · Node · systemd | `scheduled` |
+
+## Open source, bots & teaching
+
+| | Project | Stack | |
+| :-: | --- | --- | :-: |
+| 📘 | **[C From The Ground Up](https://github.com/dunamismax/c-from-the-ground-up)**<br>A free, progressive C course: 38 runnable lessons from Hello World to sockets, threads and an ncurses text adventure, then debugging, undefined behavior and testing. My most-starred repository. [cfromthegroundup.com](https://cfromthegroundup.com) | C · POSIX · ncurses · SvelteKit | `published` |
+| 🐹 | **[go-web-server](https://github.com/dunamismax/go-web-server)**<br>A template for server-rendered web applications in Go: sign-up and sign-in, role-based access, an admin screen, PostgreSQL with migrations and tests against a real database, compiled into one static binary with no Node.js in the toolchain. | Go · templ · htmx · PostgreSQL · sqlc | `published` |
 | 🃏 | **[MTG Card Bot](https://github.com/dunamismax/mtg-card-bot)**<br>Discord bot for Magic: The Gathering card lookups, prices, legality and rulings through Scryfall, with typo-tolerant matching and slash-command autocomplete. | Python · discord.py · httpx | `in service` |
-| 📘 | **[C From The Ground Up](https://github.com/dunamismax/c-from-the-ground-up)**<br>A free, progressive C course: 38 runnable lessons from Hello World to sockets, threads and an ncurses text adventure, then debugging, undefined behavior and testing. [cfromthegroundup.com](https://cfromthegroundup.com) | C · POSIX · ncurses · SvelteKit | `published` |
 
 ## One server, everything on it
 
@@ -83,6 +111,7 @@ Cloudflare DNS ── DNS-only records, no proxy
 Caddy ── HTTPS via Let's Encrypt, security headers, rate limits, static files
   │
   ├── SvelteKit apps on Node 26, one systemd unit each ──▶ PostgreSQL 18, one least-privilege role per job
+  ├── Voice relays (mediasoup) that forward encrypted audio they cannot decrypt
   ├── Python Discord bot
   └── RustDesk server + relay in Docker
 
@@ -104,6 +133,8 @@ Ubuntu 26.04 LTS on Hyper-V · Tailscale · UFW · fail2ban · SSH over the tail
   fixed in a new commit.
 - **One written standard.** Every web project follows the same platform contract: pnpm, one Node
   version, exact dependency pins, the host's PostgreSQL. A conformance check is the definition of done.
+- **Automation with a person in the loop.** Agents do the routine office work. Anything that
+  changes what a customer pays waits for my approval, and nothing takes money out of the books.
 - **Plans in writing.** Each project keeps its build plan and decision records next to the code, and says
   exactly what is finished and what is not.
 
