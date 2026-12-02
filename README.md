@@ -5,8 +5,9 @@
 ### I build the software. I run the servers.
 
 IT director, full-stack developer and web designer in Port Charlotte, Florida. Websites built by
-hand and hosted on my own server, web apps in **SvelteKit**, poker AI in **Python**, iPhone apps in
-**Swift**, all on Ubuntu infrastructure I operate myself.
+hand and hosted on my own server, web apps in **SvelteKit**, poker solvers and engines in **Rust**,
+iPhone apps in **Swift**, and office automation in **Python**, all on Ubuntu infrastructure I
+operate myself.
 
 [![Website](https://img.shields.io/badge/dunamismax.com-0d0f13?style=for-the-badge&logo=svelte&logoColor=f0b254)](https://dunamismax.com)
 [![Services](https://img.shields.io/badge/Services_%26_pricing-f0b254?style=for-the-badge&logoColor=1a1205)](https://dunamismax.com/services)
@@ -15,6 +16,7 @@ hand and hosted on my own server, web apps in **SvelteKit**, poker AI in **Pytho
 [![Contact](https://img.shields.io/badge/Contact-0d0f13?style=for-the-badge&logo=tuta&logoColor=f0b254)](https://dunamismax.com/contact)
 [![Codeberg](https://img.shields.io/badge/Codeberg-0d0f13?style=for-the-badge&logo=codeberg&logoColor=f0b254)](https://codeberg.org/dunamismax)
 
+![Rust](https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white)
 ![SvelteKit](https://img.shields.io/badge/SvelteKit-FF3E00?style=flat-square&logo=svelte&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL_18-4169E1?style=flat-square&logo=postgresql&logoColor=white)
@@ -44,25 +46,29 @@ hand and hosted on my own server, web apps in **SvelteKit**, poker AI in **Pytho
 
 ## Right now
 
-- **Running a poker site.** [RiverMind Poker](https://rivermindpoker.com) deals no-limit hold'em
-  against labelled bots, for play money, with end-to-end encrypted table voice, while a CFR training
-  pipeline builds stronger bots.
-- **Turning that voice stack into its own product.** [HollerKey](https://github.com/dunamismax/hollerkey)
-  is an anonymous, self-hosted, end-to-end encrypted walkie-talkie. It is pre-1.0: the site is a
-  placeholder while the voice stack is ported.
+- **Building my flagship Rust poker solver.** [FeltPrep](https://feltprep.com) is an MIT-licensed,
+  self-hostable no-limit Texas hold'em postflop GTO solver and study workbench with a native
+  multi-threaded Rust engine on the server and a Svelte 5 studio in the browser.
+- **Finishing RiverMind Poker 1.0.** [RiverMind Poker](https://rivermindpoker.com) deals no-limit
+  hold'em against labelled bots for play money, with end-to-end encrypted table voice and a native
+  iPhone app closing out for `v1.0.0`.
+- **Shipping standalone encrypted voice.** [HollerKey](https://hollerkey.com) turns that
+  SFrame-under-MLS voice stack into an anonymous, self-hosted walkie-talkie, voice call and group
+  meeting platform on the web and iOS.
 - **Directing IT for a digital x-ray dealer,** where AI agents now run the back office under my
   approval: customer email, quotes, renewal invoices and the contract tracker.
 - **Shipping on one stack.** Every deployed web app runs on SvelteKit 3, Svelte 5, TypeScript and
-  Tailwind CSS 4 on Node 26, behind Caddy, with PostgreSQL 18 and Drizzle wherever there is data to
-  keep. Every repository pins the same exact Node, pnpm and dependency versions.
-- **Keeping eight public websites and three previews up** on a single Ubuntu server, with
-  monitoring, encrypted backups and restore drills.
+  Tailwind CSS 4 on Node 26 (or static behind Caddy), with PostgreSQL 18 and Drizzle/SQLx wherever
+  there is data to keep, and Rust for compute-heavy engines.
+- **Keeping ten public websites and previews up** on a single Ubuntu server, with monitoring,
+  encrypted backups and restore drills.
 
-## Games & play
+## Games & poker
 
 | | Project | Stack | |
 | :-: | --- | --- | :-: |
-| ♠️ | **[RiverMind Poker](https://github.com/dunamismax/rivermind-poker)**<br>No-limit Texas hold'em at 2 to 9 seats in the browser. A fuzz-tested engine, the bots and the table server are TypeScript inside one SvelteKit service, streaming hands over WebSockets; Monte Carlo CFR in Python trains the bots. People at a table can talk over voice that is end-to-end encrypted (SFrame under MLS keys), so the site relays sound it cannot hear. [Play it](https://rivermindpoker.com) | SvelteKit · TypeScript · PostgreSQL · Python | `live` |
+| 🧮 | **[FeltPrep](https://github.com/dunamismax/feltprep)**<br>MIT-licensed, self-hosted no-limit Texas hold'em GTO solver and study studio. Native multi-threaded Rust solver (`feltprep-api`) with measured best-response exploitability & tournament ICM NashConv, interactive node locking, side-by-side comparisons, range/equity/blocker analytics, and compact `.fpsol` storage. [Open studio](https://feltprep.com) | Rust · Axum · SvelteKit · PostgreSQL | `live` |
+| ♠️ | **[RiverMind Poker](https://github.com/dunamismax/rivermind-poker)**<br>No-limit Texas hold'em at 2 to 9 seats on the web and iPhone. A fuzz-tested TypeScript/Rust engine, memory-mapped MCCFR champion bots served from a Rust core, and end-to-end encrypted table voice (SFrame under MLS keys) so the site relays sound it cannot hear. [Play it](https://rivermindpoker.com) | SvelteKit · Rust · SwiftUI · PostgreSQL | `live` |
 
 ## Websites & publishing
 
@@ -76,13 +82,13 @@ hand and hosted on my own server, web apps in **SvelteKit**, poker AI in **Pytho
 
 ## Apps in development
 
-Field Cadence and Day by Word run on their own domains as development previews, kept out of search engines until they are ready. HollerKey's domain serves a placeholder page.
+Field Cadence and Day by Word run on their own domains as development previews, kept out of search engines until they are ready. HollerKey is live on the web and in TestFlight ahead of its 1.0 release.
 
 | | Project | Stack | |
 | :-: | --- | --- | :-: |
-| 🛠️ | **[Field Cadence](https://dunamismax.com/projects#field-cadence)**<br>Field-service software for x-ray and imaging dealers: every machine by serial number, computed due dates, nightly proposed schedules, and an offline-capable technician app. Private source. | SvelteKit · Better Auth · PostgreSQL · SwiftUI | `preview` |
+| 📻 | **[HollerKey](https://github.com/dunamismax/hollerkey)**<br>Anonymous, self-hosted, end-to-end encrypted walkie-talkie, voice calls and group audio meetings: zero sign-up, zero text chat, and no server that can hear what is said. Live on the web and in iOS TestFlight. [hollerkey.com](https://hollerkey.com) | SvelteKit · SwiftUI · WebRTC · PostgreSQL | `live` |
 | 📖 | **[Day by Word](https://github.com/dunamismax/daybyword)**<br>A Bible reading companion for iPhone, iPad and the web: pick a plan, see today's reading, keep an honest record, and get a welcoming way back after missed days. | Swift · SwiftUI · SvelteKit · PostgreSQL | `preview` |
-| 📻 | **[HollerKey](https://github.com/dunamismax/hollerkey)**<br>Anonymous, self-hosted, end-to-end encrypted walkie-talkie, voice calls and group audio meetings: no sign-up, no text chat, and no server that can hear what is said. It ports RiverMind's SFrame-under-MLS voice stack; nobody can talk on it yet. [hollerkey.com](https://hollerkey.com) | SvelteKit · TypeScript · PostgreSQL · WebRTC | `pre-1.0` |
+| 🛠️ | **[Field Cadence](https://dunamismax.com/projects#field-cadence)**<br>Field-service software for x-ray and imaging dealers: every machine by serial number, computed due dates, nightly proposed schedules, and an offline-capable technician app. Private source. | SvelteKit · Better Auth · PostgreSQL · SwiftUI | `preview` |
 
 ## Infrastructure & operations
 
