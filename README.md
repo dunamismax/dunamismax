@@ -46,35 +46,38 @@ operate myself.
 
 ## Right now
 
-- **Building my flagship Rust poker solver.** [FeltPrep](https://feltprep.com) is an MIT-licensed,
+- **Shipped FeltPrep v1.0.0.** [FeltPrep](https://feltprep.com) is an MIT-licensed,
   self-hostable no-limit Texas hold'em postflop GTO solver and study workbench with a native
-  multi-threaded Rust engine on the server and a Svelte 5 studio in the browser.
-- **Finishing RiverMind Poker 1.0.** [RiverMind Poker](https://rivermindpoker.com) deals no-limit
-  hold'em against labelled bots for play money, with end-to-end encrypted table voice and a native
-  iPhone app closing out for `v1.0.0`.
-- **Shipping standalone encrypted voice.** [HollerKey](https://hollerkey.com) turns that
-  SFrame-under-MLS voice stack into an anonymous, self-hosted walkie-talkie, voice call and group
-  meeting platform on the web and iOS.
-- **Directing IT for a digital x-ray dealer,** where AI agents now run the back office under my
-  approval: customer email, quotes, renewal invoices and the contract tracker.
-- **Shipping on one stack.** Every deployed web app runs on SvelteKit 3, Svelte 5, TypeScript and
-  Tailwind CSS 4 on Node 26 (or static behind Caddy), with PostgreSQL 18 and Drizzle/SQLx wherever
-  there is data to keep, and Rust for compute-heavy engines.
-- **Keeping ten public websites and previews up** on a single Ubuntu server, with monitoring,
-  encrypted backups and restore drills.
+  multi-threaded Rust engine on the server, a Svelte 5 studio in the browser, and a Docker Compose
+  self-hosting kit.
+- **Building FileFerry.** [FileFerry](https://fileferry.app) is an MIT-licensed, zero-knowledge,
+  end-to-end encrypted ephemeral file transfer web app: browser-side AES-256-GCM 5 MiB streaming
+  chunks, `#k=` URL-fragment keys the server never sees, atomic burn-after-download, and zero
+  sign-up.
+- **Shipped RiverMind Poker v1.0.0 & HollerKey v1.0.0.** [RiverMind Poker](https://rivermindpoker.com)
+  and [HollerKey](https://hollerkey.com) are both live on the web with native iPhone/iPad apps on
+  TestFlight, backed by SFrame-under-MLS end-to-end encrypted voice and Rust engines.
+- **Submitting native iOS apps.** [Day by Word](https://github.com/dunamismax/daybyword) `1.0.0`
+  and the [vincentsawyer.org](https://vincentsawyer.org) iOS `1.0.0` companion app are in Apple
+  App Review.
+- **Directing IT for a digital x-ray dealer,** where AI agents run the back office under my
+  approval: customer email, quotes, renewal invoices, follow-ups and the contract tracker.
+- **Keeping ten public websites and three previews up** on a single Ubuntu server, with five-minute
+  monitoring, DDNS across 11 zones, encrypted off-site backups and nightly restore drills.
 
 ## Games & poker
 
 | | Project | Stack | |
 | :-: | --- | --- | :-: |
-| 🧮 | **[FeltPrep](https://github.com/dunamismax/feltprep)**<br>MIT-licensed, self-hosted no-limit Texas hold'em GTO solver and study studio. Native multi-threaded Rust solver (`feltprep-api`) with measured best-response exploitability & tournament ICM NashConv, interactive node locking, side-by-side comparisons, range/equity/blocker analytics, and compact `.fpsol` storage. [Open studio](https://feltprep.com) | Rust · Axum · SvelteKit · PostgreSQL | `live` |
-| ♠️ | **[RiverMind Poker](https://github.com/dunamismax/rivermind-poker)**<br>No-limit Texas hold'em at 2 to 9 seats on the web and iPhone. A fuzz-tested TypeScript/Rust engine, memory-mapped MCCFR champion bots served from a Rust core, and end-to-end encrypted table voice (SFrame under MLS keys) so the site relays sound it cannot hear. [Play it](https://rivermindpoker.com) | SvelteKit · Rust · SwiftUI · PostgreSQL | `live` |
+| 🧮 | **[FeltPrep](https://github.com/dunamismax/feltprep)**<br>MIT-licensed, self-hosted no-limit Texas hold'em GTO solver and study studio (`v1.0.0`). Native multi-threaded Rust solver (`feltprep-api`) with measured best-response exploitability & tournament ICM NashConv, interactive node locking, side-by-side comparisons, range/equity/blocker analytics, aggregate flop reports, and compact `.fpsol` storage. [Open studio](https://feltprep.com) | Rust · Axum · SvelteKit · PostgreSQL | `live` |
+| ♠️ | **[RiverMind Poker](https://github.com/dunamismax/rivermind-poker)**<br>No-limit Texas hold'em at 2 to 9 seats on the web and iPhone (`v1.0.0` web + TestFlight). A fuzz-tested TypeScript/Rust engine, memory-mapped MCCFR champion bots trained in Rust, and end-to-end encrypted table voice (SFrame under MLS keys) so the site relays sound it cannot hear. [Play it](https://rivermindpoker.com) | SvelteKit · Rust · SwiftUI · PostgreSQL | `live` |
 
-## Websites & publishing
+## Websites & web apps
 
 | | Project | Stack | |
 | :-: | --- | --- | :-: |
-| 📜 | **[vincentsawyer.org](https://vincentsawyer.org)**<br>The website and permanent archive of my father's ministry: sermons, Bible studies, and pastoral training courses, with original files preserved byte-for-byte. | SvelteKit · PostgreSQL · Drizzle | `live` |
+| 📻 | **[HollerKey](https://github.com/dunamismax/hollerkey)**<br>Anonymous, self-hosted, end-to-end encrypted walkie-talkie, voice calls and moderated group audio meetings (`v1.0.0` web, 60-second Docker kit, and invite-only iOS TestFlight): zero sign-up, zero text chat, and no server that can hear what is said. [Open channel](https://hollerkey.com) | SvelteKit · Rust · SwiftUI · WebRTC · PostgreSQL | `live` |
+| 📜 | **[vincentsawyer.org](https://vincentsawyer.org)**<br>The website and permanent archive of my father's ministry: more than 1,980 published sermon recordings, ~1,370 sermon notes, 42 courses, podcasts, and native iOS (1.0.0 in App Review) and Android companion apps, with original files preserved byte-for-byte. | SvelteKit · PostgreSQL · Drizzle · SwiftUI | `live` |
 | ✒️ | **[Grace & Footnotes](https://graceandfootnotes.com)**<br>My Christian writing site, with scheduled publishing, RSS, study dates and downloads. Every page reads fully without JavaScript. | SvelteKit · PostgreSQL · Drizzle | `live` |
 | ✝️ | **[Redemption Paid in Full](https://redemptionpaidinfull.org)**<br>The outreach website for a Christian biker group in Southwest Florida. Deliberately plain HTML, one stylesheet and one small script, so the group's leader edits the wording and adds photos himself. Private source. | HTML · CSS · JavaScript | `live` |
 | 🧭 | **[dunamismax.com](https://github.com/dunamismax/dunamismax.com)**<br>My services and pricing, résumé, portfolio and blog. Prerendered pages, a read-only public database role, immutable releases, and no browser JavaScript. | SvelteKit · PostgreSQL · Tailwind CSS | `live` |
@@ -82,12 +85,12 @@ operate myself.
 
 ## Apps in development
 
-Field Cadence and Day by Word run on their own domains as development previews, kept out of search engines until they are ready. HollerKey is live on the web and in TestFlight ahead of its 1.0 release.
+FileFerry's encrypted transfer engine is live at `fileferry.app` as development continues toward `v1.0.0`. Day by Word `1.0.0` is in Apple App Review while its web preview stays `noindex`, and Field Cadence runs as a private development preview.
 
 | | Project | Stack | |
 | :-: | --- | --- | :-: |
-| 📻 | **[HollerKey](https://github.com/dunamismax/hollerkey)**<br>Anonymous, self-hosted, end-to-end encrypted walkie-talkie, voice calls and group audio meetings: zero sign-up, zero text chat, and no server that can hear what is said. Live on the web and in iOS TestFlight. [hollerkey.com](https://hollerkey.com) | SvelteKit · SwiftUI · WebRTC · PostgreSQL | `live` |
-| 📖 | **[Day by Word](https://github.com/dunamismax/daybyword)**<br>A Bible reading companion for iPhone, iPad and the web: pick a plan, see today's reading, keep an honest record, and get a welcoming way back after missed days. | Swift · SwiftUI · SvelteKit · PostgreSQL | `preview` |
+| 🔐 | **[FileFerry](https://github.com/dunamismax/fileferry)**<br>MIT-licensed, zero-knowledge, end-to-end encrypted ephemeral file transfer: browser-side AES-256-GCM 5 MiB streaming chunks, `#k=` URL-fragment keys the server never sees, atomic burn-after-download, and zero sign-up. [fileferry.app](https://fileferry.app) | SvelteKit · TypeScript · WebCrypto · PostgreSQL | `in dev` |
+| 📖 | **[Day by Word](https://github.com/dunamismax/daybyword)**<br>A Bible reading companion for iPhone, iPad and the web: pick a plan, see today's reading, keep an honest record, and get a welcoming way back after missed days. iOS `1.0.0` submitted for App Review. | Swift · SwiftUI · SvelteKit · PostgreSQL | `preview` |
 | 🛠️ | **[Field Cadence](https://dunamismax.com/projects#field-cadence)**<br>Field-service software for x-ray and imaging dealers: every machine by serial number, computed due dates, nightly proposed schedules, and an offline-capable technician app. Private source. | SvelteKit · Better Auth · PostgreSQL · SwiftUI | `preview` |
 
 ## Infrastructure & operations
@@ -97,8 +100,8 @@ Field Cadence and Day by Word run on their own domains as development previews, 
 | 🖥️ | **[Company remote support](https://xrayservice.net)**<br>Self-hosted RustDesk server and relay for my whole company, with a support site that hands customers a preconfigured Windows client, built weekly and verified against upstream digests and Authenticode signatures. | RustDesk · Docker · SvelteKit · Caddy | `in service` |
 | 🤖 | **[Office automation](https://dunamismax.com/projects#office-automation)**<br>The back office of the imaging company I work for, run by AI agents under my approval: customer email, quotes, renewal invoices, follow-ups on unpaid invoices and the support-contract tracker. A Python tool with 30 commands and 360 tests reconciles QuickBooks Online against the trackers. Private source. | Python · uv · QuickBooks Online · MCP | `in service` |
 | 📈 | **[Dunamis Status](https://status.dunamismax.com)**<br>Operations dashboard for site health, services, backups, incidents, deployments and repository status. A five-minute collector writes; the public app only reads. [Source](https://github.com/dunamismax/status.dunamismax) | SvelteKit · PostgreSQL · systemd | `live` |
-| 🔐 | **[Backup & recovery](https://dunamismax.com/projects#backups)**<br>Daily age-encrypted snapshots of every database, each site's exact release and the server's configuration, kept off the server, plus an encrypted off-site copy of the large media. Every run restores the databases into an isolated cluster and boots the recovered sites against them. | Bash · Python · PostgreSQL · age · restic | `scheduled` |
-| 🌐 | **[Dynamic DNS automation](https://dunamismax.com/projects#dns-automation)**<br>A TypeScript updater on a five-minute timer keeps selected Cloudflare DNS records pointed at the server's public address, with drift checks and a dry-run mode. | TypeScript · Node · systemd | `scheduled` |
+| 🔐 | **[Backup & recovery](https://dunamismax.com/projects#backups)**<br>Daily age-encrypted snapshots of every database, each site's exact release and the server's configuration, kept off the server in restic, plus an encrypted off-site copy of the large media and poker models. Every run downloads the off-site snapshot, restores every database into an isolated cluster and boots the recovered sites against them. | Bash · Python · PostgreSQL · age · restic | `scheduled` |
+| 🌐 | **[Dynamic DNS automation](https://dunamismax.com/projects#dns-automation)**<br>A TypeScript updater on a five-minute timer keeps 26 Cloudflare A records across 11 zones pointed at the server's public address, with drift checks and a dry-run mode. | TypeScript · Node · systemd | `scheduled` |
 
 ## Open source, bots & teaching
 
@@ -111,24 +114,26 @@ Field Cadence and Day by Word run on their own domains as development previews, 
 ## One server, everything on it
 
 ```text
-Cloudflare DNS ── DNS-only records, no proxy
+Cloudflare DNS ── 26 DNS-only A records across 11 zones, no proxy
   │
   ▼
 Caddy ── HTTPS via Let's Encrypt, security headers, rate limits, static files
   │
   ├── SvelteKit apps on Node 26, one systemd unit each ──▶ PostgreSQL 18, one least-privilege role per job
+  ├── Native Rust API server (feltprep-api: Axum + Rayon postflop GTO solver)
   ├── Voice relays (mediasoup) that forward encrypted audio they cannot decrypt
   ├── Python Discord bot
   └── RustDesk server + relay in Docker
 
-systemd timers ── monitoring · DDNS · installer builds · daily age-encrypted backups
+systemd timers ── monitoring · DDNS · installer builds · daily age + restic backups with restore drills
 Ubuntu 26.04 LTS on Hyper-V · Tailscale · UFW · fail2ban · SSH over the tailnet only
 ```
 
 ## How I work
 
-- **One stack, used deliberately.** SvelteKit, TypeScript and PostgreSQL for the web. Python or Swift
-  only when the project actually needs a model, a bot or a native app.
+- **One web stack, plus Rust where compute demands it.** SvelteKit, TypeScript and PostgreSQL for the
+  web; Rust for poker solvers, trainers and native crypto crates; Python or Swift when the project
+  genuinely needs automation, a bot or a native Apple app.
 - **Pages that work without JavaScript.** Server-rendered, semantic HTML first; scripts only where a
   feature needs them.
 - **Least privilege by default.** Separate service accounts and database roles for readers, publishers,
