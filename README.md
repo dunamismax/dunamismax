@@ -57,12 +57,13 @@ operate myself.
 - **Shipped RiverMind Poker v1.0.0 & HollerKey v1.0.0.** [RiverMind Poker](https://rivermindpoker.com)
   and [HollerKey](https://hollerkey.com) are both live on the web with native iPhone/iPad apps on
   TestFlight, backed by SFrame-under-MLS end-to-end encrypted voice and Rust engines.
-- **Submitting native iOS apps.** [Day by Word](https://github.com/dunamismax/daybyword) `1.0.0`
-  and the [vincentsawyer.org](https://vincentsawyer.org) iOS `1.0.0` companion app are in Apple
-  App Review.
+- **Two native iOS apps live on the Apple App Store.** [Day by Word](https://apps.apple.com/us/app/day-by-word/id6829425132)
+  (`v1.0`, free for iPhone & iPad, plus [daybyword.com](https://daybyword.com)) and
+  [Vincent Sawyer](https://apps.apple.com/us/app/vincent-sawyer/id6842443242) (free for iPhone & iPad,
+  backed by [vincentsawyer.org](https://vincentsawyer.org)).
 - **Directing IT for a digital x-ray dealer,** where AI agents run the back office under my
   approval: customer email, quotes, renewal invoices, follow-ups and the contract tracker.
-- **Keeping ten public websites and three previews up** on a single Ubuntu server, with five-minute
+- **Keeping eleven public websites and two previews up** on a single Ubuntu server, with five-minute
   monitoring, DDNS across 11 zones, encrypted off-site backups and nightly restore drills.
 
 ## Games & poker
@@ -72,12 +73,13 @@ operate myself.
 | 🧮 | **[FeltPrep](https://github.com/dunamismax/feltprep)**<br>MIT-licensed, self-hosted no-limit Texas hold'em GTO solver and study studio (`v1.0.0`). Native multi-threaded Rust solver (`feltprep-api`) with measured best-response exploitability & tournament ICM NashConv, interactive node locking, side-by-side comparisons, range/equity/blocker analytics, aggregate flop reports, and compact `.fpsol` storage. [Open studio](https://feltprep.com) | Rust · Axum · SvelteKit · PostgreSQL | `live` |
 | ♠️ | **[RiverMind Poker](https://github.com/dunamismax/rivermind-poker)**<br>No-limit Texas hold'em at 2 to 9 seats on the web and iPhone (`v1.0.0` web + TestFlight). A fuzz-tested TypeScript/Rust engine, memory-mapped MCCFR champion bots trained in Rust, and end-to-end encrypted table voice (SFrame under MLS keys) so the site relays sound it cannot hear. [Play it](https://rivermindpoker.com) | SvelteKit · Rust · SwiftUI · PostgreSQL | `live` |
 
-## Websites & web apps
+## Websites & apps
 
 | | Project | Stack | |
 | :-: | --- | --- | :-: |
+| 📖 | **[Day by Word](https://github.com/dunamismax/daybyword)**<br>Free Bible reading companion for iPhone, iPad, and the web (`v1.0`): choose among eight original plans, see today's reading with widgets and reminders, keep an honest on-device record, and get a welcoming way back after missed days. [App Store](https://apps.apple.com/us/app/day-by-word/id6829425132) · [daybyword.com](https://daybyword.com) | Swift · SwiftUI · SvelteKit · PostgreSQL | `live` |
 | 📻 | **[HollerKey](https://github.com/dunamismax/hollerkey)**<br>Anonymous, self-hosted, end-to-end encrypted walkie-talkie, voice calls and moderated group audio meetings (`v1.0.0` web, 60-second Docker kit, and invite-only iOS TestFlight): zero sign-up, zero text chat, and no server that can hear what is said. [Open channel](https://hollerkey.com) | SvelteKit · Rust · SwiftUI · WebRTC · PostgreSQL | `live` |
-| 📜 | **[vincentsawyer.org](https://vincentsawyer.org)**<br>The website and permanent archive of my father's ministry: more than 1,980 published sermon recordings, ~1,370 sermon notes, 42 courses, podcasts, and native iOS (1.0.0 in App Review) and Android companion apps, with original files preserved byte-for-byte. | SvelteKit · PostgreSQL · Drizzle · SwiftUI | `live` |
+| 📜 | **[vincentsawyer.org](https://vincentsawyer.org)**<br>The website, free iPhone & iPad app, and permanent archive of my father's ministry: more than 1,980 published sermon recordings, ~1,370 sermon notes, 42 courses, podcasts, and an offline-capable book & PDF reader, with original files preserved byte-for-byte. [App Store](https://apps.apple.com/us/app/vincent-sawyer/id6842443242) (Android ready for Google Play) | SvelteKit · PostgreSQL · Drizzle · SwiftUI | `live` |
 | ✒️ | **[Grace & Footnotes](https://graceandfootnotes.com)**<br>My Christian writing site, with scheduled publishing, RSS, study dates and downloads. Every page reads fully without JavaScript. | SvelteKit · PostgreSQL · Drizzle | `live` |
 | ✝️ | **[Redemption Paid in Full](https://redemptionpaidinfull.org)**<br>The outreach website for a Christian biker group in Southwest Florida. Deliberately plain HTML, one stylesheet and one small script, so the group's leader edits the wording and adds photos himself. Private source. | HTML · CSS · JavaScript | `live` |
 | 🧭 | **[dunamismax.com](https://github.com/dunamismax/dunamismax.com)**<br>My services and pricing, résumé, portfolio and blog. Prerendered pages, a read-only public database role, immutable releases, and no browser JavaScript. | SvelteKit · PostgreSQL · Tailwind CSS | `live` |
@@ -85,12 +87,11 @@ operate myself.
 
 ## Apps in development
 
-FileFerry's encrypted transfer engine is live at `fileferry.app` as development continues toward `v1.0.0`. Day by Word `1.0.0` is in Apple App Review while its web preview stays `noindex`, and Field Cadence runs as a private development preview.
+FileFerry's encrypted transfer engine is live at `fileferry.app` as development continues toward `v1.0.0`, and Field Cadence runs as a private development preview kept out of search engines.
 
 | | Project | Stack | |
 | :-: | --- | --- | :-: |
 | 🔐 | **[FileFerry](https://github.com/dunamismax/fileferry)**<br>MIT-licensed, zero-knowledge, end-to-end encrypted ephemeral file transfer: browser-side AES-256-GCM 5 MiB streaming chunks, `#k=` URL-fragment keys the server never sees, atomic burn-after-download, and zero sign-up. [fileferry.app](https://fileferry.app) | SvelteKit · TypeScript · WebCrypto · PostgreSQL | `in dev` |
-| 📖 | **[Day by Word](https://github.com/dunamismax/daybyword)**<br>A Bible reading companion for iPhone, iPad and the web: pick a plan, see today's reading, keep an honest record, and get a welcoming way back after missed days. iOS `1.0.0` submitted for App Review. | Swift · SwiftUI · SvelteKit · PostgreSQL | `preview` |
 | 🛠️ | **[Field Cadence](https://dunamismax.com/projects#field-cadence)**<br>Field-service software for x-ray and imaging dealers: every machine by serial number, computed due dates, nightly proposed schedules, and an offline-capable technician app. Private source. | SvelteKit · Better Auth · PostgreSQL · SwiftUI | `preview` |
 
 ## Infrastructure & operations
