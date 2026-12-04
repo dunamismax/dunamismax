@@ -1,16 +1,10 @@
-<div align="center">
-
 # Tech Stack
 
 **SvelteKit 3 · Svelte 5 · TypeScript · Tailwind CSS 4 · Rust · PostgreSQL 18 + Drizzle/SQLx · Node 26 · pnpm · Caddy**
 
-One web stack, used everywhere it fits. Rust for compute-heavy solvers, trainers and native crypto; Go, Python and Swift where a project genuinely needs them.
+One web stack, used everywhere it fits. Rust for compute-heavy solvers, trainers and native crypto; Go, Python and Swift where a project needs them.
 
-<sub>Reviewed against project source, the production server and public HTTPS responses on <b>December 3, 2026</b>.</sub>
-
-</div>
-
----
+Reviewed against project source, the production server and public HTTPS responses on December 3, 2026.
 
 ## The toolbox
 
@@ -39,24 +33,16 @@ One web stack, used everywhere it fits. Rust for compute-heavy solvers, trainers
 | [HollerKey](https://hollerkey.com) | SvelteKit, TypeScript, PostgreSQL 18; SFrame (RFC 9605) under MLS (RFC 9420) over standalone mediasoup SFU; native SwiftUI + Rust (`mls-rs`, `str0m`) iPhone & iPad app | `v1.0.0` live on web (Node + voice units behind Caddy), prebuilt multi-arch Docker Compose kit, and invite-only iOS TestFlight |
 | [FileFerry](https://fileferry.app) | SvelteKit 3, Svelte 5, TypeScript, PostgreSQL 18, Drizzle; WebCrypto AES-256-GCM 5 MiB STREAM chunks, HKDF-SHA-256, atomic burn-after-download, pluggable disk/S3 blob store | In active development toward `v1.0.0`: Node systemd unit behind zero-access-log Caddy; ciphertext blobs excluded from backups |
 | [dunamismax.com](https://dunamismax.com) | SvelteKit, Svelte 5, TypeScript, Tailwind CSS 4, PostgreSQL 18, Drizzle | Node via adapter-node behind Caddy. Prerendered pages, server-rendered blog and RSS, zero browser JavaScript |
-| [Grace & Footnotes](https://graceandfootnotes.com) | SvelteKit, TypeScript, Tailwind CSS 4, PostgreSQL 18, Drizzle | Node behind Caddy, shell-only publishing on its own database role, scheduled posts, RSS; one small theme script |
-| [vincentsawyer.org](https://vincentsawyer.org) | SvelteKit, TypeScript, Tailwind CSS 4, PostgreSQL 18, Drizzle; shared `/api/v1/*` mobile API backing native iOS (Swift 6 / SwiftUI) and Android (Kotlin / Jetpack Compose) apps | Node behind Caddy; validated checksummed catalog (1,980+ sermons, 42 courses); sermon media backed up off-site via restic; free iOS app live on the [App Store](https://apps.apple.com/us/app/vincent-sawyer/id6842443242) (Android ready for Google Play) |
 | [Dunamis Status](https://status.dunamismax.com) | SvelteKit, TypeScript, Tailwind CSS 4, PostgreSQL 18, Drizzle | Read-only public app; a separate TypeScript collector on a five-minute systemd timer |
 | [C From The Ground Up](https://cfromthegroundup.com) | 38 C lessons that compile as C17 and C23; SvelteKit course site with PostgreSQL 18, Drizzle and Better Auth for optional accounts | Node behind Caddy, lesson pages prerendered from the lesson sources; an mdBook mirror on GitHub Pages |
-| Imaging Services website | SvelteKit, TypeScript, Tailwind CSS 4, PostgreSQL 18, Drizzle | Hosted review demo on Node behind Caddy, kept out of search engines; not yet launched |
-| [xrayservice.net](https://xrayservice.net) + RustDesk | Prerendered SvelteKit support page with no database; RustDesk server and relay in Docker | Node behind Caddy; weekly verified Windows installer builds, TypeScript Cloudflare DDNS managing 26 A records across 11 zones on a five-minute timer |
-| Field Cadence | SvelteKit, TypeScript, Tailwind CSS 4, PostgreSQL 18, Drizzle, Better Auth; a SwiftUI iPhone app on the same API | Development preview at fieldcadence.app on Node behind Caddy, kept out of search engines; not open to customers |
 | [Day by Word](https://daybyword.com) | Swift 6 / SwiftUI app for iPhone and iPad (WidgetKit, SQLite, shared reading engine); SvelteKit, PostgreSQL 18 and Drizzle for the web version | `v1.0` live on the US [App Store](https://apps.apple.com/us/app/day-by-word/id6829425132) (free, iPhone & iPad) and as an installable offline web app at [daybyword.com](https://daybyword.com) |
 | [MTG Card Bot](https://github.com/dunamismax/mtg-card-bot) | Python 3.13, discord.py, httpx, Pillow, Scryfall API | `uv` with a lockfile, immutable releases, a sandboxed systemd service under its own account |
-| [Redemption Paid in Full](https://redemptionpaidinfull.org) | Plain HTML, one stylesheet and one small script; Python and shell checks for links, photos and Scripture quotations | The group's own shared hosting (Apache), edited by its leader in the host's file manager; not on my server |
 | [go-web-server](https://github.com/dunamismax/go-web-server) | Go, `net/http`, templ, htmx, Tailwind CSS 4, PostgreSQL through pgx and sqlc, goose migrations | A template repository: one static binary, with a Dockerfile and Compose file for those who want them |
-| Office automation | Python with uv, Ruff, Pyright and pytest; QuickBooks Online and Microsoft 365 through MCP connectors | Runs on my Mac, not the server; agents act on runbooks and wait for approval on anything that changes what a customer pays |
-| Backup & recovery | Bash and Python tooling, `age`, restic, PostgreSQL | systemd timers; every daily run downloads the off-site snapshot and runs an isolated restore drill before publishing |
 
 ## How it fits together
 
 ```text
-Cloudflare DNS ── 26 DNS-only A records across 11 zones (5-minute TypeScript DDNS updater)
+Cloudflare DNS ── DNS-only A records (5-minute TypeScript DDNS updater)
       │
 Caddy ── its own Let's Encrypt certificates, security headers, rate limits, static files, reverse proxy
       │
@@ -77,9 +63,8 @@ protected legacy material remains for recovery.
 
 **Application**
 
-- Content sites are server-rendered semantic HTML. The portfolio, Dunamis Status and the support page
-  ship no browser JavaScript at all. Grace & Footnotes ships one small theme script, and every page
-  reads fine without it.
+- Content sites are server-rendered semantic HTML. The portfolio and Dunamis Status ship no browser
+  JavaScript at all.
 - Parameterized queries through Drizzle, small connection pools, and migrations reviewed as SQL before
   they ever touch a real database, applied by a dedicated operator-only identity.
 - Publishing sites read through views or roles that exclude drafts and future posts. Writers and readers
@@ -118,8 +103,4 @@ protected legacy material remains for recovery.
 - Bash drives deployment and recovery tooling. PowerShell handles the Windows Hyper-V host's forwarding
   and firewall.
 
-<div align="center">
-
-**[← Back to profile](README.md)**
-
-</div>
+[Back to profile](README.md)
