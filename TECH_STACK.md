@@ -14,7 +14,7 @@ Reviewed against project source, the production server and public HTTPS response
 | **Rust & Systems** | Rust (`rust-toolchain.toml` pinned), Axum, Tokio, Rayon, SQLx, `mls-rs`, `str0m`, zstd, Cargo workspaces |
 | **Data** | PostgreSQL 18, Drizzle ORM over node-postgres (`pg`) and SQLx (Rust) with reviewed forward-only SQL migrations |
 | **Languages** | Rust · TypeScript · Go · Python · Swift · SQL · C · Bash |
-| **Games, solvers & realtime** | Multi-threaded Rust DCFR/CFR+/PCFR+ GTO solver, Rust MCCFR trainers, fuzz-tested TypeScript/Rust poker engine over WebSockets, SFrame (RFC 9605) + MLS (RFC 9420) encrypted WebRTC voice via mediasoup, WebCrypto AES-256-GCM streaming |
+| **Games, solvers & realtime** | Multi-threaded Rust DCFR/CFR+/PCFR+ GTO solver, Rust MCCFR trainers, fuzz-tested TypeScript/Rust poker engine over WebSockets, SFrame (RFC 9605) + MLS (RFC 9420) encrypted WebRTC voice via mediasoup |
 | **Apple** | Swift 6, SwiftUI, Xcode (plus embedded Rust crates where needed) for iPhone and iPad clients sharing HTTPS APIs with the web apps |
 | **Python** | uv, Ruff, Pyright, pytest, discord.py, httpx |
 | **Quality** | `cargo test --release --locked`, svelte-check, `tsc --noEmit`, Node's test runner and Vitest, Playwright with axe-core, ESLint, Biome, golangci-lint, ShellCheck, isolated PostgreSQL fixtures in tests |
@@ -30,8 +30,6 @@ Reviewed against project source, the production server and public HTTPS response
 | --- | --- | --- |
 | [FeltPrep](https://feltprep.com) | Pure Rust postflop GTO solver (DCFR/CFR+/PCFR+, ICM, parallel best-response) + Axum/Tokio/Rayon/SQLx API (`feltprep-api`); SvelteKit 3 + Svelte 5 studio (`adapter-static`); PostgreSQL 18 + `.fpsol` archives | `v1.0.0` live: native Rust systemd unit behind Caddy (serving static studio); MIT-licensed Docker Compose self-hosting kit |
 | [RiverMind Poker](https://rivermindpoker.com) | SvelteKit, TypeScript, Tailwind CSS 4, PostgreSQL 18, Drizzle; TypeScript engine kept byte-identical to Rust core, offline Rust MCCFR champions, mediasoup E2EE table voice; native SwiftUI iPhone app | `v1.0.0` live: Node web + standalone mediasoup voice units behind Caddy, plus iPhone app on TestFlight; open tables survive restarts |
-| [HollerKey](https://hollerkey.com) | SvelteKit, TypeScript, PostgreSQL 18; SFrame (RFC 9605) under MLS (RFC 9420) over standalone mediasoup SFU; native SwiftUI + Rust (`mls-rs`, `str0m`) iPhone & iPad app | `v1.0.0` live on web (Node + voice units behind Caddy), prebuilt multi-arch Docker Compose kit, and invite-only iOS TestFlight |
-| [FileFerry](https://fileferry.app) | SvelteKit 3, Svelte 5, TypeScript, PostgreSQL 18, Drizzle; WebCrypto AES-256-GCM 5 MiB STREAM chunks, HKDF-SHA-256, atomic burn-after-download, pluggable disk/S3 blob store | In active development toward `v1.0.0`: Node systemd unit behind zero-access-log Caddy; ciphertext blobs excluded from backups |
 | [dunamismax.com](https://dunamismax.com) | SvelteKit, Svelte 5, TypeScript, Tailwind CSS 4, PostgreSQL 18, Drizzle | Node via adapter-node behind Caddy. Prerendered pages, server-rendered blog and RSS, zero browser JavaScript |
 | [Dunamis Status](https://status.dunamismax.com) | SvelteKit, TypeScript, Tailwind CSS 4, PostgreSQL 18, Drizzle | Read-only public app; a separate TypeScript collector on a five-minute systemd timer |
 | [C From The Ground Up](https://cfromthegroundup.com) | 38 C lessons that compile as C17 and C23; SvelteKit course site with PostgreSQL 18, Drizzle and Better Auth for optional accounts | Node behind Caddy, lesson pages prerendered from the lesson sources; an mdBook mirror on GitHub Pages |
@@ -48,7 +46,7 @@ Caddy ── its own Let's Encrypt certificates, security headers, rate limits, 
       │
       ├── Node 26 ── SvelteKit apps, each its own systemd unit and service account, loopback only
       ├── Rust ── feltprep-api (Axum + Rayon GTO solver), sandboxed DynamicUser unit, loopback only
-      ├── Node 26 ── mediasoup voice relays for RiverMind Poker and HollerKey, forwarding encrypted audio
+      ├── Node 26 ── mediasoup voice relay for RiverMind Poker, forwarding encrypted audio
       ├── Python ── Discord bot under systemd
       ├── Docker ── RustDesk server and relay
       └── PostgreSQL 18 ── loopback only; separate roles for web, publishing, collectors, migrations
@@ -69,9 +67,7 @@ protected legacy material remains for recovery.
   they ever touch a real database, applied by a dedicated operator-only identity.
 - Publishing sites read through views or roles that exclude drafts and future posts. Writers and readers
   never share credentials.
-- Fonts are system fonts or self-hosted. No external CDNs and no third-party trackers. The one
-  analytics tool is a self-hosted, cookieless Umami for the C course site, installed and not yet
-  switched on.
+- Fonts are system fonts or self-hosted. No external CDNs, no analytics, and no third-party trackers.
 
 **Deployment**
 

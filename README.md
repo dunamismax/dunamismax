@@ -27,17 +27,14 @@ Details are on the [services page](https://dunamismax.com/services).
   self-hostable no-limit Texas hold'em postflop GTO solver and study workbench, with a native
   multi-threaded Rust engine on the server, a Svelte 5 studio in the browser, and a Docker Compose
   self-hosting kit.
-- **RiverMind Poker v1.0.0 and HollerKey v1.0.0 are released.**
-  [RiverMind Poker](https://rivermindpoker.com) and [HollerKey](https://hollerkey.com) are live on
-  the web, with native iPhone and iPad apps on TestFlight and end-to-end encrypted voice (SFrame
+- **RiverMind Poker v1.0.0 is released.**
+  [RiverMind Poker](https://rivermindpoker.com) is live on
+  the web, with a native iPhone app on TestFlight and end-to-end encrypted table voice (SFrame
   under MLS).
 - **Day by Word v1.0 is on the App Store.**
   [Day by Word](https://apps.apple.com/us/app/day-by-word/id6829425132) is free for iPhone and
   iPad, with a web version at [daybyword.com](https://daybyword.com).
-- **FileFerry is in development.** [FileFerry](https://fileferry.app) is an MIT-licensed,
-  zero-knowledge, end-to-end encrypted file transfer web app. Its transfer engine is live while
-  work continues toward `v1.0.0`.
-- **I direct IT for a digital X-ray dealer** and run eleven public websites and one preview on a
+- **I direct IT for a digital X-ray dealer** and run nine public websites and one preview on a
   single Ubuntu server, with five-minute monitoring, encrypted off-site backups and nightly
   restore drills.
 
@@ -57,8 +54,6 @@ The source for every project below is public.
 | Project | Stack | Status |
 | --- | --- | --- |
 | **[Day by Word](https://github.com/dunamismax/daybyword)**<br>Free Bible reading companion for iPhone, iPad and the web (`v1.0`): eight original reading plans, today's reading with widgets and reminders, and a record of your reading kept on your own device. [App Store](https://apps.apple.com/us/app/day-by-word/id6829425132) · [daybyword.com](https://daybyword.com) | Swift · SwiftUI · SvelteKit · PostgreSQL | Live |
-| **[HollerKey](https://github.com/dunamismax/hollerkey)**<br>Anonymous, self-hosted, end-to-end encrypted walkie-talkie, voice calls and moderated group audio meetings (`v1.0.0` on the web, a Docker self-hosting kit, and an invite-only iOS TestFlight build). No sign-up, no text chat, and no server that can hear what is said. [hollerkey.com](https://hollerkey.com) | SvelteKit · Rust · SwiftUI · WebRTC · PostgreSQL | Live |
-| **[FileFerry](https://github.com/dunamismax/fileferry)**<br>MIT-licensed, zero-knowledge, end-to-end encrypted file transfer: browser-side AES-256-GCM in 5 MiB streaming chunks, keys in the URL fragment that the server never sees, burn after download, and no sign-up. [fileferry.app](https://fileferry.app) | SvelteKit · TypeScript · WebCrypto · PostgreSQL | In development |
 | **[dunamismax.com](https://github.com/dunamismax/dunamismax.com)**<br>My services and pricing, résumé, portfolio and blog. Prerendered pages, a read-only public database role, immutable releases, and no browser JavaScript. [dunamismax.com](https://dunamismax.com) | SvelteKit · PostgreSQL · Tailwind CSS | Live |
 | **[Dunamis Status](https://github.com/dunamismax/status.dunamismax)**<br>Public, read-only status page for the websites, services, timers, backups and repositories on my server. A five-minute collector writes; the public app only reads. [status.dunamismax.com](https://status.dunamismax.com) | SvelteKit · PostgreSQL · systemd | Live |
 
