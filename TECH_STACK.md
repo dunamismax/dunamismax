@@ -30,7 +30,6 @@ Reviewed against project source, the production server and public HTTPS response
 | --- | --- | --- |
 | [RiverMind Poker](https://rivermindpoker.com) | SvelteKit, TypeScript, Tailwind CSS 4, PostgreSQL 18, Drizzle; TypeScript engine kept byte-identical to Rust core, offline Rust MCCFR champions, mediasoup E2EE table voice; native SwiftUI iPhone app | `v1.0.0` live: Node web + standalone mediasoup voice units behind Caddy, plus iPhone app on TestFlight; open tables survive restarts |
 | [dunamismax.com](https://dunamismax.com) | SvelteKit, Svelte 5, TypeScript, Tailwind CSS 4, PostgreSQL 18, Drizzle | Node via adapter-node behind Caddy. Prerendered pages, server-rendered blog and RSS, zero browser JavaScript |
-| [Dunamis Status](https://status.dunamismax.com) | SvelteKit, TypeScript, Tailwind CSS 4, PostgreSQL 18, Drizzle | Read-only public app; a separate TypeScript collector on a five-minute systemd timer |
 | [C From The Ground Up](https://cfromthegroundup.com) | 38 C lessons that compile as C17 and C23; SvelteKit course site with PostgreSQL 18, Drizzle and Better Auth for optional accounts | Node behind Caddy, lesson pages prerendered from the lesson sources; an mdBook mirror on GitHub Pages |
 | [Day by Word](https://daybyword.com) | Swift 6 / SwiftUI app for iPhone and iPad (WidgetKit, SQLite, shared reading engine); SvelteKit, PostgreSQL 18 and Drizzle for the web version | `v1.0` live on the US [App Store](https://apps.apple.com/us/app/day-by-word/id6829425132) (free, iPhone & iPad) and as an installable offline web app at [daybyword.com](https://daybyword.com) |
 | [MTG Card Bot](https://github.com/dunamismax/mtg-card-bot) | Python 3.13, discord.py, httpx, Pillow, Scryfall API | `uv` with a lockfile, immutable releases, a sandboxed systemd service under its own account |
@@ -47,7 +46,7 @@ Caddy ── its own Let's Encrypt certificates, security headers, rate limits, 
       ├── Node 26 ── mediasoup voice relay for RiverMind Poker, forwarding encrypted audio
       ├── Python ── Discord bot under systemd
       ├── Docker ── RustDesk server and relay
-      └── PostgreSQL 18 ── loopback only; separate roles for web, publishing, collectors, migrations
+      └── PostgreSQL 18 ── loopback only; separate roles for web, publishing and migrations
 ```
 
 There is no Cloudflare proxy, DNS challenge, Caddy DNS plugin or API token for Caddy. Caddy is a custom
@@ -59,7 +58,7 @@ protected legacy material remains for recovery.
 
 **Application**
 
-- Content sites are server-rendered semantic HTML. The portfolio and Dunamis Status ship no browser
+- Content sites are server-rendered semantic HTML. The portfolio ships no browser
   JavaScript at all.
 - Parameterized queries through Drizzle, small connection pools, and migrations reviewed as SQL before
   they ever touch a real database, applied by a dedicated operator-only identity.
@@ -86,7 +85,7 @@ protected legacy material remains for recovery.
 
 **Operations**
 
-- systemd runs applications, monitoring, DDNS, installer builds, disk cleanup and backups. Services run
+- systemd runs applications, DDNS, installer builds, disk cleanup and backups. Services run
   under dedicated identities with filesystem protections.
 - RustDesk installers are checked against upstream SHA-256 digests, Authenticode signatures and pinned
   certificates before they are published.

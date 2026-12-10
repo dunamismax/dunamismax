@@ -30,8 +30,8 @@ Details are on the [services page](https://dunamismax.com/services).
 - **Day by Word v1.0 is on the App Store.**
   [Day by Word](https://apps.apple.com/us/app/day-by-word/id6829425132) is free for iPhone and
   iPad, with a web version at [daybyword.com](https://daybyword.com).
-- **I direct IT for a digital X-ray dealer** and run eight public websites and one preview on a
-  single Ubuntu server, with five-minute monitoring, encrypted off-site backups and nightly
+- **I direct IT for a digital X-ray dealer** and run public websites on a
+  single Ubuntu server, with encrypted off-site backups and nightly
   restore drills.
 
 ## Projects
@@ -50,7 +50,6 @@ The source for every project below is public.
 | --- | --- | --- |
 | **[Day by Word](https://github.com/dunamismax/daybyword)**<br>Free Bible reading companion for iPhone, iPad and the web (`v1.0`): eight original reading plans, today's reading with widgets and reminders, and a record of your reading kept on your own device. [App Store](https://apps.apple.com/us/app/day-by-word/id6829425132) · [daybyword.com](https://daybyword.com) | Swift · SwiftUI · SvelteKit · PostgreSQL | Live |
 | **[dunamismax.com](https://github.com/dunamismax/dunamismax.com)**<br>My services and pricing, résumé, portfolio and blog. Prerendered pages, a read-only public database role, immutable releases, and no browser JavaScript. [dunamismax.com](https://dunamismax.com) | SvelteKit · PostgreSQL · Tailwind CSS | Live |
-| **[Dunamis Status](https://github.com/dunamismax/status.dunamismax)**<br>Public, read-only status page for the websites, services, timers, backups and repositories on my server. A five-minute collector writes; the public app only reads. [status.dunamismax.com](https://status.dunamismax.com) | SvelteKit · PostgreSQL · systemd | Live |
 
 ### Open source, bots and teaching
 
@@ -73,7 +72,7 @@ Caddy ── HTTPS via Let's Encrypt, security headers, rate limits, static file
   ├── Python Discord bot
   └── RustDesk server and relay in Docker
 
-systemd timers ── monitoring · dynamic DNS · installer builds · daily age + restic backups with restore drills
+systemd timers ── dynamic DNS · installer builds · daily age + restic backups with restore drills
 Ubuntu 26.04 LTS on Hyper-V · Tailscale · UFW · fail2ban · SSH over the tailnet only
 ```
 
