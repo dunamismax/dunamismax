@@ -28,7 +28,6 @@ Reviewed against project source, the production server and public HTTPS response
 
 | Project | Application & data | Delivery |
 | --- | --- | --- |
-| [FeltPrep](https://feltprep.com) | Pure Rust postflop GTO solver (DCFR/CFR+/PCFR+, ICM, parallel best-response) + Axum/Tokio/Rayon/SQLx API (`feltprep-api`); SvelteKit 3 + Svelte 5 studio (`adapter-static`); PostgreSQL 18 + `.fpsol` archives | `v1.0.0` live: native Rust systemd unit behind Caddy (serving static studio); MIT-licensed Docker Compose self-hosting kit |
 | [RiverMind Poker](https://rivermindpoker.com) | SvelteKit, TypeScript, Tailwind CSS 4, PostgreSQL 18, Drizzle; TypeScript engine kept byte-identical to Rust core, offline Rust MCCFR champions, mediasoup E2EE table voice; native SwiftUI iPhone app | `v1.0.0` live: Node web + standalone mediasoup voice units behind Caddy, plus iPhone app on TestFlight; open tables survive restarts |
 | [dunamismax.com](https://dunamismax.com) | SvelteKit, Svelte 5, TypeScript, Tailwind CSS 4, PostgreSQL 18, Drizzle | Node via adapter-node behind Caddy. Prerendered pages, server-rendered blog and RSS, zero browser JavaScript |
 | [Dunamis Status](https://status.dunamismax.com) | SvelteKit, TypeScript, Tailwind CSS 4, PostgreSQL 18, Drizzle | Read-only public app; a separate TypeScript collector on a five-minute systemd timer |
@@ -45,7 +44,6 @@ Cloudflare DNS ── DNS-only A records (5-minute TypeScript DDNS updater)
 Caddy ── its own Let's Encrypt certificates, security headers, rate limits, static files, reverse proxy
       │
       ├── Node 26 ── SvelteKit apps, each its own systemd unit and service account, loopback only
-      ├── Rust ── feltprep-api (Axum + Rayon GTO solver), sandboxed DynamicUser unit, loopback only
       ├── Node 26 ── mediasoup voice relay for RiverMind Poker, forwarding encrypted audio
       ├── Python ── Discord bot under systemd
       ├── Docker ── RustDesk server and relay

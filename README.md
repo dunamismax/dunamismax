@@ -23,10 +23,6 @@ Details are on the [services page](https://dunamismax.com/services).
 
 ## Current work
 
-- **FeltPrep v1.0.0 is released.** [FeltPrep](https://feltprep.com) is an MIT-licensed,
-  self-hostable no-limit Texas hold'em postflop GTO solver and study workbench, with a native
-  multi-threaded Rust engine on the server, a Svelte 5 studio in the browser, and a Docker Compose
-  self-hosting kit.
 - **RiverMind Poker v1.0.0 is released.**
   [RiverMind Poker](https://rivermindpoker.com) is live on
   the web, with a native iPhone app on TestFlight and end-to-end encrypted table voice (SFrame
@@ -34,7 +30,7 @@ Details are on the [services page](https://dunamismax.com/services).
 - **Day by Word v1.0 is on the App Store.**
   [Day by Word](https://apps.apple.com/us/app/day-by-word/id6829425132) is free for iPhone and
   iPad, with a web version at [daybyword.com](https://daybyword.com).
-- **I direct IT for a digital X-ray dealer** and run nine public websites and one preview on a
+- **I direct IT for a digital X-ray dealer** and run eight public websites and one preview on a
   single Ubuntu server, with five-minute monitoring, encrypted off-site backups and nightly
   restore drills.
 
@@ -46,7 +42,6 @@ The source for every project below is public.
 
 | Project | Stack | Status |
 | --- | --- | --- |
-| **[FeltPrep](https://github.com/dunamismax/feltprep)**<br>MIT-licensed, self-hosted no-limit Texas hold'em GTO solver and study studio (`v1.0.0`). A native multi-threaded Rust solver (`feltprep-api`) with measured best-response exploitability and tournament ICM NashConv, interactive node locking, side-by-side comparisons, range, equity and blocker analytics, aggregate flop reports, and compact `.fpsol` storage. [feltprep.com](https://feltprep.com) | Rust · Axum · SvelteKit · PostgreSQL | Live |
 | **[RiverMind Poker](https://github.com/dunamismax/rivermind-poker)**<br>No-limit Texas hold'em at two to nine seats on the web and iPhone (`v1.0.0` on the web, iPhone app on TestFlight). A fuzz-tested TypeScript and Rust engine, MCCFR bots trained in Rust, and end-to-end encrypted table voice (SFrame under MLS keys), so the site relays audio it cannot decrypt. Play money only. [rivermindpoker.com](https://rivermindpoker.com) | SvelteKit · Rust · SwiftUI · PostgreSQL | Live |
 
 ### Apps and websites
@@ -74,8 +69,7 @@ Cloudflare DNS ── DNS-only A records, no proxy
 Caddy ── HTTPS via Let's Encrypt, security headers, rate limits, static files
   │
   ├── SvelteKit apps on Node 26, one systemd unit each ──▶ PostgreSQL 18, one least-privilege role per job
-  ├── Native Rust API server (feltprep-api: Axum + Rayon postflop GTO solver)
-  ├── Voice relays (mediasoup) that forward encrypted audio they cannot decrypt
+  ├── Voice relay (mediasoup) that forwards encrypted audio it cannot decrypt
   ├── Python Discord bot
   └── RustDesk server and relay in Docker
 
