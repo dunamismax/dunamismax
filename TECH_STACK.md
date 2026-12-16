@@ -5,7 +5,7 @@
 One web stack, used everywhere it fits. Rust for self-hosted systems, agents, poker engines, and
 trainers; Go, Python, and Swift where a project calls for them.
 
-Reviewed against project source, the production server, and public HTTPS responses on December 11, 2026.
+Reviewed against project source, the production server, and public HTTPS responses on December 15, 2026.
 
 ## The toolbox
 
@@ -33,6 +33,7 @@ Reviewed against project source, the production server, and public HTTPS respons
 | [RiverMind Poker](https://rivermindpoker.com) | SvelteKit, TypeScript, Tailwind CSS 4, PostgreSQL 18, Drizzle; TypeScript engine kept byte-identical to Rust core, Rust MCCFR bots with real-time search and embedded postflop coaching solver, mediasoup E2EE table voice; native SwiftUI iPhone app | Live: Node web + standalone mediasoup voice units behind Caddy, plus iPhone app on TestFlight; open tables survive restarts |
 | [Rust From The Ground Up](https://rustfromthegroundup.com) | 64 runnable Cargo lessons in eight parts, 30 compiler-error cards, 256 quizzes, 192 exercises; SvelteKit 3 course site built directly from repository files | Live: Node 26 unit behind Caddy (`rustfromthegroundup.com`) |
 | [Day by Word](https://daybyword.com) | Swift 6 / SwiftUI app for iPhone and iPad (WidgetKit, SQLite, shared reading engine); SvelteKit, PostgreSQL 18, and Drizzle for the web version | `v1.0` live on the US [App Store](https://apps.apple.com/us/app/day-by-word/id6829425132) (free, iPhone & iPad) and as an installable offline web app at [daybyword.com](https://daybyword.com) |
+| [Apologetics](https://apologetics.page) | SvelteKit 3, Svelte 5, TypeScript, Tailwind CSS 4, PostgreSQL 18, Drizzle; essays and answers compiled from Markdown and published as one immutable edition per release | Live: Node 26 unit behind Caddy with a read-only database role; answer search works without JavaScript, no cookies or third-party assets |
 | [C From The Ground Up](https://cfromthegroundup.com) | 38 C lessons compiling under C23 and C17; SvelteKit course site with PostgreSQL 18, Drizzle, and Better Auth for optional accounts | Live: Node 26 unit behind Caddy, lesson pages prerendered from source; mdBook mirror on GitHub Pages |
 | [dunamismax.com](https://dunamismax.com) | SvelteKit 3, Svelte 5, TypeScript, Tailwind CSS 4, PostgreSQL 18, Drizzle | Live: Node 26 via adapter-node behind Caddy. Prerendered pages, server-rendered blog and RSS, zero browser JavaScript |
 | [MTG Card Bot](https://github.com/dunamismax/mtg-card-bot) | Python 3.13, discord.py, httpx, Pillow, Scryfall API | In service: `uv` with a lockfile, immutable releases, sandboxed systemd service under its own account |

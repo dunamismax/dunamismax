@@ -35,7 +35,8 @@ roles, and step-up are built; passkeys, agent enrollment, and the Windows agent 
 - **[Rust From The Ground Up](https://rustfromthegroundup.com) (Live):** a free, progressive 64-lesson Rust course in eight parts with 30 compiler-verified error cards, 256 compiler-verified quizzes, and 192 self-checking Cargo exercises — sister course to [C From The Ground Up](https://cfromthegroundup.com).
 - **[RiverMind Poker](https://rivermindpoker.com) (Live):** free no-limit Texas hold'em (cash tables, tournaments, private home games, Strategy Trainer) with evaluated Rust-trained MCCFR bots, real-time search, end-to-end encrypted table voice (SFrame under MLS), and a native SwiftUI iPhone app on TestFlight.
 - **[Day by Word](https://daybyword.com) (Live, v1.0):** free Bible reading companion on the [Apple App Store](https://apps.apple.com/us/app/day-by-word/id6829425132) (iPhone & iPad) and as an installable offline web app.
-- **IT operations & self-hosting:** I direct IT for a nationwide digital X-ray dealer and operate eight public websites and one development preview on a self-administered Ubuntu server with Caddy, PostgreSQL 18, and nightly encrypted backups with isolated restore drills.
+- **[Apologetics](https://apologetics.page) (Live):** Christian essays and short answers to questions about Jesus, the Trinity, and the Bible, starting with "If Jesus Is God, Why Does He Have a God?" and 13 linked Quick Answers, every claim tied to a source a reader can check.
+- **IT operations & self-hosting:** I direct IT for a nationwide digital X-ray dealer and operate nine public websites and one development preview on a self-administered Ubuntu server with Caddy, PostgreSQL 18, and nightly encrypted backups with isolated restore drills.
 
 ## Public projects
 
@@ -59,6 +60,7 @@ Every project listed here has public source on GitHub.
 | --- | --- | --- |
 | **[Day by Word](https://github.com/dunamismax/daybyword)**<br>Free Bible reading companion for iPhone, iPad, and the web (`v1.0`): eight original plans, widgets, reminders, Siri/Shortcuts, printable weeks, calendar export, and an offline PWA powered by one shared Swift/TypeScript reading-rule specification. Keeps every reader's record on their own device. [App Store](https://apps.apple.com/us/app/day-by-word/id6829425132) · [daybyword.com](https://daybyword.com) | Swift · SwiftUI · SvelteKit · PostgreSQL | Live |
 | **[dunamismax.com](https://github.com/dunamismax/dunamismax.com)**<br>My services and pricing, résumé, portfolio, and plain-text blog. Prerendered pages, server-rendered posts and RSS, a read-only public database role, immutable releases, and zero browser JavaScript. [dunamismax.com](https://dunamismax.com) | SvelteKit · TypeScript · Tailwind CSS · PostgreSQL | Live |
+| **[Apologetics](https://github.com/dunamismax/apologetics)**<br>A Christian study and writing desk with a reading site: essays and short answers to questions about Jesus, the Trinity, and the Bible, with sources a reader can check and opposing readings stated fairly. Each release publishes an immutable edition to PostgreSQL behind a read-only role; answer search works with or without JavaScript, with no analytics, cookies, or third-party assets. [apologetics.page](https://apologetics.page) | SvelteKit · TypeScript · Tailwind CSS · PostgreSQL | Live |
 
 ### Courses, bots & templates
 
