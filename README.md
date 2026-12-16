@@ -35,12 +35,14 @@ roles, and step-up are built; passkeys, agent enrollment, and the Windows agent 
 - **[Rust From The Ground Up](https://rustfromthegroundup.com) (Live):** a free, progressive 64-lesson Rust course in eight parts with 30 compiler-verified error cards, 256 compiler-verified quizzes, and 192 self-checking Cargo exercises — sister course to [C From The Ground Up](https://cfromthegroundup.com).
 - **[RiverMind Poker](https://rivermindpoker.com) (Live):** free no-limit Texas hold'em (cash tables, tournaments, private home games, Strategy Trainer) with evaluated Rust-trained MCCFR bots, real-time search, end-to-end encrypted table voice (SFrame under MLS), and a native SwiftUI iPhone app on TestFlight.
 - **[Day by Word](https://daybyword.com) (Live, v1.0):** free Bible reading companion on the [Apple App Store](https://apps.apple.com/us/app/day-by-word/id6829425132) (iPhone & iPad) and as an installable offline web app.
+- **[vincentsawyer.org](https://vincentsawyer.org) (Live):** the website and free [iPhone & iPad app](https://apps.apple.com/us/app/vincent-sawyer/id6842443242) I built for my father, Pastor Vincent Sawyer: more than 1,600 sermon recordings with podcast feeds, the 340 broadcasts of his radio program "Faithful Word", about 1,370 sermon notes, and 41 free courses, browsable by Scripture and searchable down to the words spoken in the sermons.
 - **[Apologetics](https://apologetics.page) (Live):** Christian essays and short answers to questions about Jesus, the Trinity, and the Bible, starting with "If Jesus Is God, Why Does He Have a God?" and 13 linked Quick Answers, every claim tied to a source a reader can check.
 - **IT operations & self-hosting:** I direct IT for a nationwide digital X-ray dealer and operate nine public websites and one development preview on a self-administered Ubuntu server with Caddy, PostgreSQL 18, and nightly encrypted backups with isolated restore drills.
 
 ## Public projects
 
-Every project listed here has public source on GitHub.
+Every project listed here has public source on GitHub, except vincentsawyer.org, my father's
+ministry site, whose repository is private: its links go to the live site and the App Store.
 
 ### Systems & infrastructure
 
@@ -59,6 +61,7 @@ Every project listed here has public source on GitHub.
 | Project | Stack | Status |
 | --- | --- | --- |
 | **[Day by Word](https://github.com/dunamismax/daybyword)**<br>Free Bible reading companion for iPhone, iPad, and the web (`v1.0`): eight original plans, widgets, reminders, Siri/Shortcuts, printable weeks, calendar export, and an offline PWA powered by one shared Swift/TypeScript reading-rule specification. Keeps every reader's record on their own device. [App Store](https://apps.apple.com/us/app/day-by-word/id6829425132) · [daybyword.com](https://daybyword.com) | Swift · SwiftUI · SvelteKit · PostgreSQL | Live |
+| **[vincentsawyer.org](https://vincentsawyer.org)**<br>The website and permanent archive of my father's preaching and teaching: more than 1,600 sermon recordings from 1991 to 2026 with podcast feeds, the 340 "Faithful Word" radio broadcasts, about 1,370 sermon notes and 41 courses as free PDFs, pages for every passage of Scripture, search across notes, syllabi, and sermon transcripts, and an online reader for his book. An on-device Python pipeline transcribes each recording and checks the speaker's voice before it is published. A free native SwiftUI iPhone and iPad app with no third-party dependencies, offline audio, and no tracking runs on the site's own JSON API. Private source. [vincentsawyer.org](https://vincentsawyer.org) · [App Store](https://apps.apple.com/us/app/vincent-sawyer/id6842443242) | SvelteKit · TypeScript · PostgreSQL · SwiftUI · Python | Live |
 | **[dunamismax.com](https://github.com/dunamismax/dunamismax.com)**<br>My services and pricing, résumé, portfolio, and plain-text blog. Prerendered pages, server-rendered posts and RSS, a read-only public database role, immutable releases, and zero browser JavaScript. [dunamismax.com](https://dunamismax.com) | SvelteKit · TypeScript · Tailwind CSS · PostgreSQL | Live |
 | **[Apologetics](https://github.com/dunamismax/apologetics)**<br>A Christian study and writing desk with a reading site: essays and short answers to questions about Jesus, the Trinity, and the Bible, with sources a reader can check and opposing readings stated fairly. Each release publishes an immutable edition to PostgreSQL behind a read-only role; answer search works with or without JavaScript, with no analytics, cookies, or third-party assets. [apologetics.page](https://apologetics.page) | SvelteKit · TypeScript · Tailwind CSS · PostgreSQL | Live |
 
